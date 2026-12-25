@@ -8,9 +8,8 @@ while a voice conversation is active. There is no HTTP daemon or local
 summarization model; the host coding agent provides the exact text sent to TTS.
 
 MLX is the speech inference backend, not a second reasoning layer. Speech
-models run through `mlx-audio`; some TTS implementations reuse `mlx-lm` cache
-and sampling utilities internally, but Cadence Code never loads a local
-reasoning or summarization model.
+models run through `mlx-audio`; Cadence Code never loads a local reasoning or
+summarization model.
 
 There is no passive narration. Users explicitly choose Start Talking with
 `$start-talking` or `/skills` in Codex, `/cadence-code:start-talking` in

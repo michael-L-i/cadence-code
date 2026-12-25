@@ -96,14 +96,14 @@ class CiContractTests(unittest.TestCase):
     def test_production_requirements_are_hashed_and_lock_key_dependencies(self):
         requirements = (ROOT / "requirements.lock").read_text(encoding="utf-8")
 
-        self.assertIn("mlx-audio==0.4.5", requirements)
+        self.assertIn("mlx-audio==0.6.13", requirements)
         self.assertIn("misaki==0.9.4", requirements)
         self.assertIn(
             "en-core-web-sm @ https://github.com/explosion/spacy-models/releases/"
             "download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl",
             requirements,
         )
-        self.assertIn("huggingface-hub==1.23.0", requirements)
+        self.assertIn("huggingface-hub==2.8.0", requirements)
         self.assertIn("--hash=sha256:", requirements)
 
     def test_bootstrap_scopes_the_misaki_metadata_workaround(self):
