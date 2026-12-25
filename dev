@@ -10,6 +10,7 @@ Usage: ./dev <command> [options]
 
 Commands:
   check       Run local validation and unit tests
+  lock        Update locked dependencies and their production export
   inspector   Open the checkout's MCP server in MCP Inspector
   claude      Launch Claude Code with the checkout loaded directly
   codex       Launch Codex with the checkout's MCP server directly
@@ -25,6 +26,16 @@ Usage: ./dev check
 Run Bash syntax checks, the Python unit tests, and each installed host's own
 plugin validator (Claude Code and Antigravity). This command does not install
 dependencies or download speech models.
+EOF
+}
+
+lock_help() {
+  cat <<'EOF'
+Usage: ./dev lock [package[==version] ...]
+
+Upgrade the named packages in uv.lock, then regenerate requirements.lock from
+it with the uv version CI uses. With no packages, only re-sync the two files.
+Dependabot updates uv.lock alone, so its Python pull requests need this too.
 EOF
 }
 
@@ -202,6 +213,50 @@ run_check() {
   else
     echo "[cadence-code-dev] Antigravity is not installed; skipping plugin validation" >&2
   fi
+}
+
+run_lock() {
+  if [ "${1:-}" = "--help" ]; then
+    lock_help
+    return
+  fi
+
+  local -a upgrades=()
+  local package
+  for package in "$@"; do
+    case "${package}" in
+      -*)
+        lock_help >&2
+        exit 2
+        ;;
+    esac
+    upgrades+=(--upgrade-package "${package}")
+  done
+
+  local uvx_bin="${CADENCE_CODE_DEV_UVX_BIN:-uvx}"
+  if ! command -v "${uvx_bin}" >/dev/null 2>&1; then
+    echo "[cadence-code-dev] ERROR: uv is not installed." >&2
+    exit 1
+  fi
+
+  # Resolve with CI's uv so its export check produces identical output.
+  local uv_version
+  uv_version=$(sed -n 's/.*"uv==\([0-9.]*\)".*/\1/p' \
+    "${REPO_ROOT}/.github/workflows/ci.yml" | head -n 1)
+  if [ -z "${uv_version}" ]; then
+    echo "[cadence-code-dev] ERROR: could not find CI's uv version." >&2
+    exit 1
+  fi
+
+  cd "${REPO_ROOT}"
+  if [ "${#upgrades[@]}" -eq 0 ]; then
+    "${uvx_bin}" "uv@${uv_version}" lock
+  else
+    "${uvx_bin}" "uv@${uv_version}" lock "${upgrades[@]}"
+  fi
+  "${uvx_bin}" "uv@${uv_version}" export --locked --no-dev --no-emit-project \
+    --no-annotate --no-header --output-file requirements.lock >/dev/null
+  echo "[cadence-code-dev] uv.lock and requirements.lock are in sync"
 }
 
 run_inspector() {
@@ -390,6 +445,10 @@ case "${1:-}" in
   check)
     shift
     run_check "$@"
+    ;;
+  lock)
+    shift
+    run_lock "$@"
     ;;
   inspector)
     shift

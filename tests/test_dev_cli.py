@@ -25,6 +25,42 @@ class DevCliTests(unittest.TestCase):
         self.assertIn("does not install", result.stdout)
         self.assertIn("download speech models", result.stdout)
 
+    def test_lock_upgrades_then_exports_with_the_ci_uv_version(self):
+        with tempfile.TemporaryDirectory() as directory:
+            fake_uvx = Path(directory) / "uvx"
+            log = Path(directory) / "calls"
+            fake_uvx.write_text(
+                '#!/bin/bash\necho "$*" >> "$UVX_LOG"\n', encoding="utf-8"
+            )
+            fake_uvx.chmod(0o755)
+            env = {
+                **os.environ,
+                "CADENCE_CODE_DEV_UVX_BIN": str(fake_uvx),
+                "UVX_LOG": str(log),
+            }
+            subprocess.run(
+                [DEV, "lock", "certifi", "mcp==1.30.0"],
+                check=True,
+                capture_output=True,
+                env=env,
+            )
+            lock, export = log.read_text(encoding="utf-8").splitlines()
+
+        workflow = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+        version = lock.split()[0].removeprefix("uv@")
+        self.assertIn(f'"uv=={version}"', workflow)
+        self.assertEqual(
+            lock,
+            f"uv@{version} lock --upgrade-package certifi "
+            "--upgrade-package mcp==1.30.0",
+        )
+        self.assertTrue(export.startswith(f"uv@{version} export --locked"))
+        self.assertIn("--output-file requirements.lock", export)
+
+    def test_lock_rejects_options(self):
+        result = subprocess.run([DEV, "lock", "--upgrade"], capture_output=True)
+        self.assertEqual(result.returncode, 2)
+
     def test_inspector_launches_checkout_server_with_isolated_data(self):
         with tempfile.TemporaryDirectory() as directory:
             temp = Path(directory)
