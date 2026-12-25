@@ -38,13 +38,16 @@ tests do not load the models or access the microphone.
 
 `uv.lock` is the source of truth for development, CI, and production runtime
 dependencies. The plugin bootstrap installs the hashed `requirements.lock`
-export so user environments resolve the same versions. After an intentional
-lockfile change, regenerate that export with:
+export so user environments resolve the same versions. Update packages in both
+files together with:
 
 ```bash
-uv export --locked --no-dev --no-emit-project --no-annotate --no-header \
-  --output-file requirements.lock
+./dev lock certifi filelock
 ```
+
+Run `./dev lock` with no packages to regenerate the export after any other
+lockfile change. Dependabot updates only `uv.lock`, so its Python pull requests
+fail CI until this is run on their branch.
 
 Run `uv lock --check` before opening a pull request. CI also verifies that the
 committed export still exactly matches `uv.lock`.
