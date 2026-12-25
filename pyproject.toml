@@ -32,7 +32,10 @@ classifiers = [
   "Topic :: Multimedia :: Sound/Audio :: Speech",
 ]
 dependencies = [
-  "mlx-audio>=0.4.4",
+  # mlx-audio 0.6.9 added an extra named "v2a", which older pip releases parse
+  # as a version and crash on. That includes the pip bundled with Python 3.12
+  # and some 3.13 releases, which the bootstrap uses, so installs would fail.
+  "mlx-audio>=0.6.8,<0.6.9",
   # Kokoro's text frontend needs these, but mlx-audio doesn't declare them --
   # misaki[en]'s own extra pins an old spacy/thinc/blis chain that fails to
   # build on Python 3.13 (confirmed still true), so these are declared loose
