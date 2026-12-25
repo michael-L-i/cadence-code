@@ -136,7 +136,7 @@ requires-dist = [
     { name = "espeakng-loader" },
     { name = "mcp", specifier = ">=1.2" },
     { name = "misaki" },
-    { name = "mlx-audio", specifier = ">=0.4.4" },
+    { name = "mlx-audio", specifier = ">=0.6.8,<0.6.9" },
     { name = "num2words" },
     { name = "numpy", specifier = ">=1.26" },
     { name = "phonemizer-fork" },
@@ -1027,7 +1027,7 @@ wheels = [
 
 [[package]]
 name = "mlx-audio"
-version = "0.6.13"
+version = "0.6.8"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "anyio" },
@@ -1049,9 +1049,9 @@ dependencies = [
     { name = "transformers", extra = ["chat-template"] },
     { name = "urllib3" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/36/f5/f5731122be1d1e689607f8dd67b697fae7d3eaad848ed515f7c28e9450e2/mlx_audio-0.6.13.tar.gz", hash = "sha256:f7c7b163499e64a1f825c6970cad8344e30192f1c8cd3d515317194966bebddb", size = 2804761, upload-time = "2026-12-21T16:37:24.424Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/1c/3f/4e6556969fe43848761e893f97f5b385df2d431965b57d9a1f02e8f3780c/mlx_audio-0.6.8.tar.gz", hash = "sha256:bb933528d7e1ec4d3c26de2bc5ba7dc3af9e2f40123902cfd9996591399be597", size = 2332168, upload-time = "2026-11-23T20:22:59.026Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/cd/f2/d154227164fc9c14275a65fe7e1d0372aed239ca4303383ceeec75699c5c/mlx_audio-0.6.13-py3-none-any.whl", hash = "sha256:2d559691548c70a1460f9308ba44cf8c4d2d3c7bf6fbfca81d32b774f6915a12", size = 3319704, upload-time = "2026-12-21T16:37:22.75Z" },
+    { url = "https://files.pythonhosted.org/packages/58/17/13693b5b9cf46fcf059b15be5ec752d8c0d150b2d77b6aebeaf1eaa8cc18/mlx_audio-0.6.8-py3-none-any.whl", hash = "sha256:65b85dae7f42440253674db6db9ffa6b64c3f76a67214144a3a3d426474730d9", size = 2803225, upload-time = "2026-11-23T20:22:57.418Z" },
 ]
 
 [[package]]

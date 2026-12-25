@@ -96,7 +96,7 @@ class CiContractTests(unittest.TestCase):
     def test_production_requirements_are_hashed_and_lock_key_dependencies(self):
         requirements = (ROOT / "requirements.lock").read_text(encoding="utf-8")
 
-        self.assertIn("mlx-audio==0.6.13", requirements)
+        self.assertIn("mlx-audio==0.6.8", requirements)
         self.assertIn("misaki==0.9.4", requirements)
         self.assertIn(
             "en-core-web-sm @ https://github.com/explosion/spacy-models/releases/"
