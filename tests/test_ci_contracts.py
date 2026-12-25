@@ -20,7 +20,7 @@ class CiContractTests(unittest.TestCase):
         workflow = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
 
         self.assertIn("pull_request:", workflow)
-        for macos in ("macos-14", "macos-15", "macos-26"):
+        for macos in ("macos-15", "macos-26"):
             self.assertIn(f'macos: "{macos}"', workflow)
         for python in ("3.11", "3.12", "3.13", "3.14"):
             self.assertIn(f'python: "{python}"', workflow)
@@ -60,7 +60,7 @@ class CiContractTests(unittest.TestCase):
         self.assertIn(
             "ref: ${{ github.event.release.tag_name || inputs.ref }}", workflow
         )
-        self.assertIn('macos: ["macos-14", "macos-15", "macos-26"]', workflow)
+        self.assertIn('macos: ["macos-15", "macos-26"]', workflow)
         self.assertIn('python: ["3.11", "3.12", "3.13", "3.14"]', workflow)
         self.assertIn("Verify the release tag matches the package version", workflow)
         self.assertIn("Bootstrap an empty release environment", workflow)
