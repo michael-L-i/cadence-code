@@ -1,5 +1,7 @@
 # Cadence Code
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-michael-l-i-cadence-code-30abbbd1/badge.svg)](https://www.tensorblock.co/mcp/servers/github-michael-l-i-cadence-code-30abbbd1)
+
 [![CI](https://github.com/michael-L-i/cadence-code/actions/workflows/ci.yml/badge.svg)](https://github.com/michael-L-i/cadence-code/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.11-3.14](https://img.shields.io/badge/Python-3.11--3.14-blue.svg)](https://www.python.org/)
